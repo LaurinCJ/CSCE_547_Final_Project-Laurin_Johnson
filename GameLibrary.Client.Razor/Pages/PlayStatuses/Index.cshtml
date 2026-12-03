@@ -1,0 +1,15 @@
+@page
+@model GameLibrary.Client.Razor.Pages.PlayStatuses.IndexModel
+@{ ViewData["Title"] = "Play statuses"; }
+
+<h1>Play statuses</h1>
+<div asp-validation-summary="All"></div>
+<form method="get"><label asp-for="Id">Record ID (blank for all)</label>
+    <input asp-for="Id" /><button type="submit">Get records</button><a asp-page="./Index">Show all</a>
+</form>
+<table><thead><tr><th>Id</th><th>Name</th></tr></thead><tbody>
+@foreach (var item in Model.Items)
+{
+    <tr><td>@item.Id</td><td>@item.Name</td></tr>
+}
+</tbody></table>

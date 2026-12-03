@@ -1,0 +1,17 @@
+@page "{id:int}"
+@model GameLibrary.Client.Razor.Pages.Games.DeleteModel
+@{ ViewData["Title"] = "Delete game"; }
+<h1>Delete game</h1>
+<div asp-validation-summary="All"></div>
+@if (Model.Item is not null)
+{
+    <dl>
+    <dt>Id</dt><dd>@Model.Item.Id</dd>
+    <dt>Title</dt><dd>@Model.Item.Title</dd>
+    <dt>ReleaseYear</dt><dd>@Model.Item.ReleaseYear</dd>
+    <dt>PlayStatusId</dt><dd>@Model.Item.PlayStatusId</dd>
+    <dt>Notes</dt><dd>@Model.Item.Notes</dd>
+    </dl>
+    <form method="post"><p>Delete this record and its associations?</p><button type="submit">Delete</button></form>
+}
+<p><a asp-page="./Index">Back to games</a></p>

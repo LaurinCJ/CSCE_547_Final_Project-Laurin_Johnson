@@ -1,0 +1,11 @@
+@page
+@model GameLibrary.Client.Razor.Pages.Platforms.CreateModel
+@{ ViewData["Title"] = "Create platform"; }
+<h1>Create platform</h1>
+<div asp-validation-summary="All"></div>
+<form method="post">
+    <p><label asp-for="Item.Name">Name</label><input asp-for="Item.Name" type="text" maxlength="80" required /></p>
+    <p><label asp-for="Item.Manufacturer">Manufacturer</label><input asp-for="Item.Manufacturer" type="text" maxlength="100" required /></p>
+
+    <button type="submit">Save</button> <a asp-page="./Index">Cancel</a>
+</form>
