@@ -1,10 +1,11 @@
 using GameLibrary.Services.Data;
+using GameLibrary.Services.Models.Data;
 using GameLibrary.Services.Models.Service;
 
 namespace GameLibrary.Services.Business;
 
 //Business layer: every data operation is exposed here; additional business rules are not required.
-//STUDENT: Implement the forwarding methods and map database records to/from service DTOs.
+//Repository records stay inside the server and are converted to service DTOs for the clients.
 public sealed class LibraryManager
 {
     private readonly GameRepository games;
@@ -24,111 +25,148 @@ public sealed class LibraryManager
         this.associations = associations;
     }
 
-    public Task<List<GameDto>> GetGamesAsync(string? search = null)
+    public async Task<List<GameDto>> GetGamesAsync(string? search = null)
     {
-        //STUDENT: Call the matching repository operation and convert models where needed.
-        throw new NotImplementedException("Business layer: GetGamesAsync remains to be written.");
+        var records = await games.GetAllAsync(search);
+        return records.Select(ToDto).ToList();
     }
 
-    public Task<GameDto?> GetGameAsync(int id)
+    public async Task<GameDto?> GetGameAsync(int id)
     {
-        //STUDENT: Call the matching repository operation and convert models where needed.
-        throw new NotImplementedException("Business layer: GetGameAsync remains to be written.");
+        var record = await games.GetByIdAsync(id);
+        return record is null ? null : ToDto(record);
     }
 
     public Task<int> AddGameAsync(GameDto game)
     {
-        //STUDENT: Call the matching repository operation and convert models where needed.
-        throw new NotImplementedException("Business layer: AddGameAsync remains to be written.");
+        return games.AddAsync(ToData(game));
     }
 
     public Task<bool> UpdateGameAsync(GameDto game)
     {
-        //STUDENT: Call the matching repository operation and convert models where needed.
-        throw new NotImplementedException("Business layer: UpdateGameAsync remains to be written.");
+        return games.UpdateAsync(ToData(game));
     }
 
     public Task<bool> DeleteGameAsync(int id)
     {
-        //STUDENT: Call the matching repository operation and convert models where needed.
-        throw new NotImplementedException("Business layer: DeleteGameAsync remains to be written.");
+        return games.DeleteAsync(id);
     }
 
-    public Task<List<PlatformDto>> GetPlatformsAsync(string? search = null)
+    public async Task<List<PlatformDto>> GetPlatformsAsync(string? search = null)
     {
-        //STUDENT: Call the matching repository operation and convert models where needed.
-        throw new NotImplementedException("Business layer: GetPlatformsAsync remains to be written.");
+        var records = await platforms.GetAllAsync(search);
+        return records.Select(ToDto).ToList();
     }
 
-    public Task<PlatformDto?> GetPlatformAsync(int id)
+    public async Task<PlatformDto?> GetPlatformAsync(int id)
     {
-        //STUDENT: Call the matching repository operation and convert models where needed.
-        throw new NotImplementedException("Business layer: GetPlatformAsync remains to be written.");
+        var record = await platforms.GetByIdAsync(id);
+        return record is null ? null : ToDto(record);
     }
 
     public Task<int> AddPlatformAsync(PlatformDto platform)
     {
-        //STUDENT: Call the matching repository operation and convert models where needed.
-        throw new NotImplementedException("Business layer: AddPlatformAsync remains to be written.");
+        return platforms.AddAsync(ToData(platform));
     }
 
     public Task<bool> UpdatePlatformAsync(PlatformDto platform)
     {
-        //STUDENT: Call the matching repository operation and convert models where needed.
-        throw new NotImplementedException("Business layer: UpdatePlatformAsync remains to be written.");
+        return platforms.UpdateAsync(ToData(platform));
     }
 
     public Task<bool> DeletePlatformAsync(int id)
     {
-        //STUDENT: Call the matching repository operation and convert models where needed.
-        throw new NotImplementedException("Business layer: DeletePlatformAsync remains to be written.");
+        return platforms.DeleteAsync(id);
     }
 
-    public Task<List<PlayStatusDto>> GetPlayStatusesAsync()
+    public async Task<List<PlayStatusDto>> GetPlayStatusesAsync()
     {
-        //STUDENT: Call the matching repository operation and convert models where needed.
-        throw new NotImplementedException("Business layer: GetPlayStatusesAsync remains to be written.");
+        var records = await statuses.GetAllAsync();
+        return records.Select(ToDto).ToList();
     }
 
-    public Task<PlayStatusDto?> GetPlayStatusAsync(int id)
+    public async Task<PlayStatusDto?> GetPlayStatusAsync(int id)
     {
-        //STUDENT: Call the matching repository operation and convert models where needed.
-        throw new NotImplementedException("Business layer: GetPlayStatusAsync remains to be written.");
+        var record = await statuses.GetByIdAsync(id);
+        return record is null ? null : ToDto(record);
     }
 
-    public Task<List<ApplicationConfigurationDto>> GetConfigurationAsync()
+    public async Task<List<ApplicationConfigurationDto>> GetConfigurationAsync()
     {
-        //STUDENT: Call the matching repository operation and convert models where needed.
-        throw new NotImplementedException("Business layer: GetConfigurationAsync remains to be written.");
+        var records = await configuration.GetAllAsync();
+        return records.Select(ToDto).ToList();
     }
 
-    public Task<ApplicationConfigurationDto?> GetConfigurationByIdAsync(int id)
+    public async Task<ApplicationConfigurationDto?> GetConfigurationByIdAsync(int id)
     {
-        //STUDENT: Call the matching repository operation and convert models where needed.
-        throw new NotImplementedException("Business layer: GetConfigurationByIdAsync remains to be written.");
+        var record = await configuration.GetByIdAsync(id);
+        return record is null ? null : ToDto(record);
     }
 
-    public Task<List<PlatformDto>> GetPlatformsForGameAsync(int gameId)
+    public async Task<List<PlatformDto>> GetPlatformsForGameAsync(int gameId)
     {
-        //STUDENT: Call the matching repository operation and convert models where needed.
-        throw new NotImplementedException("Business layer: GetPlatformsForGameAsync remains to be written.");
+        var records = await associations.GetPlatformsForGameAsync(gameId);
+        return records.Select(ToDto).ToList();
     }
 
-    public Task<List<GameDto>> GetGamesForPlatformAsync(int platformId)
+    public async Task<List<GameDto>> GetGamesForPlatformAsync(int platformId)
     {
-        //STUDENT: Call the matching repository operation and convert models where needed.
-        throw new NotImplementedException("Business layer: GetGamesForPlatformAsync remains to be written.");
+        var records = await associations.GetGamesForPlatformAsync(platformId);
+        return records.Select(ToDto).ToList();
     }
 
     public Task<bool> AddGamePlatformAsync(int gameId, int platformId)
     {
-        //STUDENT: Call the matching repository operation and convert models where needed.
-        throw new NotImplementedException("Business layer: AddGamePlatformAsync remains to be written.");
+        return associations.AddAsync(gameId, platformId);
     }
 
     public Task<bool> RemoveGamePlatformAsync(int gameId, int platformId)
     {
-        //STUDENT: Call the matching repository operation and convert models where needed.
-        throw new NotImplementedException("Business layer: RemoveGamePlatformAsync remains to be written.");
+        return associations.RemoveAsync(gameId, platformId);
     }
+
+    private static GameDto ToDto(Game record) => new()
+    {
+        Id = record.Id,
+        Title = record.Title,
+        ReleaseYear = record.ReleaseYear,
+        PlayStatusId = record.PlayStatusId,
+        Notes = record.Notes
+    };
+
+    private static Game ToData(GameDto record) => new()
+    {
+        Id = record.Id,
+        Title = record.Title,
+        ReleaseYear = record.ReleaseYear,
+        PlayStatusId = record.PlayStatusId,
+        Notes = record.Notes
+    };
+
+    private static PlatformDto ToDto(Platform record) => new()
+    {
+        Id = record.Id,
+        Name = record.Name,
+        Manufacturer = record.Manufacturer
+    };
+
+    private static Platform ToData(PlatformDto record) => new()
+    {
+        Id = record.Id,
+        Name = record.Name,
+        Manufacturer = record.Manufacturer
+    };
+
+    private static PlayStatusDto ToDto(PlayStatus record) => new()
+    {
+        Id = record.Id,
+        Name = record.Name
+    };
+
+    private static ApplicationConfigurationDto ToDto(ApplicationConfiguration record) => new()
+    {
+        Id = record.Id,
+        Key = record.Key,
+        Value = record.Value
+    };
 }

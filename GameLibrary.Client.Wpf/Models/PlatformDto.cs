@@ -1,4 +1,4 @@
-namespace GameLibrary.Client.Console.Models;
+namespace GameLibrary.Client.Wpf.Models;
 
 //Transport shape kept separate from database implementation.
 public class PlatformDto

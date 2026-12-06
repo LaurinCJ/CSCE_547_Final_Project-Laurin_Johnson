@@ -42,8 +42,26 @@ BEGIN
     );
 END;
 GO
---STUDENT: Define dbo.GamePlatforms here, using GameId and PlatformId foreign keys.
---The pair must be unique. Deleting an association must preserve both main records.
---Choose how main-record deletion removes its associations before completing DeleteAsync.
-PRINT 'Starter: GamePlatforms remains to be implemented; only four tables are created so far.';
+--Each game can have multiple platforms, and each platform can have multiple games.
+IF OBJECT_ID(N'dbo.GamePlatforms', N'U') IS NULL
+BEGIN
+    CREATE TABLE dbo.GamePlatforms (
+        GameId int NOT NULL,
+        PlatformId int NOT NULL,
+
+        --The same game/platform pair cannot be inserted twice.
+        CONSTRAINT PK_GamePlatforms
+            PRIMARY KEY (GameId, PlatformId),
+
+        --Deleting a game removes its associations, preserving the platforms.
+        CONSTRAINT FK_GamePlatforms_Games
+            FOREIGN KEY (GameId) REFERENCES dbo.Games(Id)
+            ON DELETE CASCADE,
+
+        --Deleting a platform removes its associations, preserving the games.
+        CONSTRAINT FK_GamePlatforms_Platforms
+            FOREIGN KEY (PlatformId) REFERENCES dbo.Platforms(Id)
+            ON DELETE CASCADE
+    );
+END;
 GO

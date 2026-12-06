@@ -1,0 +1,7 @@
+<Project>
+  <PropertyGroup>
+    <!--Bypass the SDK Source Link integration that rejects this repository's SHA-256 commit IDs. -->
+    <!--This affects build metadata only; the repository and normal Git operations remain unchanged. -->
+    <SuppressImplicitGitSourceLink>true</SuppressImplicitGitSourceLink>
+  </PropertyGroup>
+</Project>

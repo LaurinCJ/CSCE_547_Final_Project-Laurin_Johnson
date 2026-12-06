@@ -1,6 +1,7 @@
-using GameLibrary.Client.Console.Models;
+using System.Net.Http;
+using GameLibrary.Client.Wpf.Models;
 
-namespace GameLibrary.Client.Console.Services;
+namespace GameLibrary.Client.Wpf.Services;
 
 //STUDENT: HTTP transport is new work. All operation bodies in this file remain unfinished.
 //Use this HttpClient to call the routes below; never reference a repository or SQL from a client.

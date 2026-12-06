@@ -54,7 +54,7 @@ public sealed class GameRepository
 
     public async Task<bool> DeleteAsync(int id)
     {
-        //STUDENT: Revisit this once GamePlatforms exists; remove its links or use cascading foreign keys.
+        //The GamePlatforms foreign key cascades deletion to association rows only.
         await using var connection = database.CreateConnection();
         await using var command = new SqlCommand("DELETE FROM dbo.Games WHERE Id = @Id;", connection);
         command.Parameters.AddWithValue("@Id", id);

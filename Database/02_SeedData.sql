@@ -21,5 +21,21 @@ IF NOT EXISTS (SELECT 1 FROM dbo.Platforms WHERE Name = N'PC')
     INSERT dbo.Platforms (Name, Manufacturer) VALUES (N'PC', N'Various');
 IF NOT EXISTS (SELECT 1 FROM dbo.Platforms WHERE Name = N'Nintendo Switch')
     INSERT dbo.Platforms (Name, Manufacturer) VALUES (N'Nintendo Switch', N'Nintendo');
---STUDENT: Add sample GamePlatforms associations after implementing the crossover table.
+GO
+
+--Both sample games are available on both sample platforms.
+--Find their actual IDs instead of assuming identity values.
+--Insert only associations that do not already exist.
+INSERT dbo.GamePlatforms (GameId, PlatformId)
+SELECT g.Id, p.Id
+FROM dbo.Games AS g
+CROSS JOIN dbo.Platforms AS p
+WHERE g.Title IN (N'Sonic Mania', N'Stardew Valley')
+  AND p.Name IN (N'PC', N'Nintendo Switch')
+  AND NOT EXISTS (
+      SELECT 1
+      FROM dbo.GamePlatforms AS gp
+      WHERE gp.GameId = g.Id
+        AND gp.PlatformId = p.Id
+  );
 GO

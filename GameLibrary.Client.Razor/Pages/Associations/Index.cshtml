@@ -1,6 +1,68 @@
 @page
 @model GameLibrary.Client.Razor.Pages.Associations.IndexModel
 @{ ViewData["Title"] = "Associations"; }
+
 <h1>Game/platform associations</h1>
-@*STUDENT: Implement this page's association interface after the service operations work.*@
-@*Support viewing both directions, adding an existing pair, and removing a pair without deleting either record.*@
+<div asp-validation-summary="All"></div>
+@if (!string.IsNullOrWhiteSpace(Model.Message))
+{
+    <p role="status">@Model.Message</p>
+}
+
+<form method="post">
+    <p>
+        <label asp-for="GameId">Game</label>
+        <select asp-for="GameId">
+            <option value="">Choose a game</option>
+            @foreach (var game in Model.AllGames)
+            {
+                <option value="@game.Id">@game.Title (ID @game.Id)</option>
+            }
+        </select>
+    </p>
+    <p>
+        <label asp-for="PlatformId">Platform</label>
+        <select asp-for="PlatformId">
+            <option value="">Choose a platform</option>
+            @foreach (var platform in Model.AllPlatforms)
+            {
+                <option value="@platform.Id">@platform.Name (ID @platform.Id)</option>
+            }
+        </select>
+    </p>
+    <div class="actions">
+        <button type="submit" asp-page-handler="View">View associations</button>
+        <button type="submit" asp-page-handler="Add">Associate selected pair</button>
+        <button type="submit" asp-page-handler="Remove">Remove selected association</button>
+    </div>
+</form>
+
+@if (Model.GameId.HasValue)
+{
+    <h2>Platforms for @Model.SelectedGameTitle</h2>
+    <table>
+        <thead><tr><th>ID</th><th>Name</th><th>Manufacturer</th></tr></thead>
+        <tbody>
+        @foreach (var platform in Model.PlatformsForGame)
+        {
+            <tr><td>@platform.Id</td><td>@platform.Name</td><td>@platform.Manufacturer</td></tr>
+        }
+        </tbody>
+    </table>
+    <p>Associations shown: @Model.PlatformsForGame.Count</p>
+}
+
+@if (Model.PlatformId.HasValue)
+{
+    <h2>Games for @Model.SelectedPlatformName</h2>
+    <table>
+        <thead><tr><th>ID</th><th>Title</th><th>Release year</th></tr></thead>
+        <tbody>
+        @foreach (var game in Model.GamesForPlatform)
+        {
+            <tr><td>@game.Id</td><td>@game.Title</td><td>@game.ReleaseYear</td></tr>
+        }
+        </tbody>
+    </table>
+    <p>Associations shown: @Model.GamesForPlatform.Count</p>
+}
