@@ -24,8 +24,8 @@ public sealed class GamesController : ControllerBase
         //STUDENT: Await manager.GetGamesAsync(search) and store the returned list.
         //Return that list with Ok so the response is HTTP 200 with JSON.
         //Replace both placeholder statements below with your implementation.
-        await Task.CompletedTask;
-        throw new NotImplementedException("GamesController.GetAll remains to be written.");
+        var result = await manager.GetGamesAsync(search);
+        return Ok(result);
     }
 
     [HttpGet("{id:int}")]
@@ -34,8 +34,14 @@ public sealed class GamesController : ControllerBase
         //STUDENT: Await manager.GetGameAsync(id).
         //Return NotFound when the result is null; otherwise return the record with Ok.
         //Replace both placeholder statements below with your implementation.
-        await Task.CompletedTask;
-        throw new NotImplementedException("GamesController.GetById remains to be written.");
+        var result = await manager.GetGameAsync(id);
+
+        if (result is null)
+        {
+            return NotFound();
+        }
+
+        return Ok(result);
     }
 
     [HttpPost]
@@ -45,8 +51,9 @@ public sealed class GamesController : ControllerBase
         //Return CreatedAtAction targeting GetById, using the new ID for its route and its response body.
         //The HTTP 201 body must be the integer ID, matching the client return type.
         //Replace both placeholder statements below with your implementation.
-        await Task.CompletedTask;
-        throw new NotImplementedException("GamesController.Create remains to be written.");
+        var result = await manager.AddGameAsync(game);
+
+        return CreatedAtAction(nameof(GetById), new { id = result }, result);
     }
 
     [HttpPut("{id:int}")]
@@ -55,8 +62,15 @@ public sealed class GamesController : ControllerBase
         //STUDENT: Set game.Id from the route id, then await manager.UpdateGameAsync(game).
         //Return NoContent for true (HTTP 204) or NotFound for false (HTTP 404).
         //Replace both placeholder statements below with your implementation.
-        await Task.CompletedTask;
-        throw new NotImplementedException("GamesController.Update remains to be written.");
+        game.Id = id;
+        var result = await manager.UpdateGameAsync(game);
+
+        if(!result)
+        {
+            return NotFound();
+        }
+
+        return NoContent();
     }
 
     [HttpDelete("{id:int}")]
@@ -65,8 +79,14 @@ public sealed class GamesController : ControllerBase
         //STUDENT: Await manager.DeleteGameAsync(id).
         //Return NoContent for true (HTTP 204) or NotFound for false (HTTP 404).
         //Replace both placeholder statements below with your implementation.
-        await Task.CompletedTask;
-        throw new NotImplementedException("GamesController.Delete remains to be written.");
+        var result = await manager.DeleteGameAsync(id);
+
+        if(!result)
+        {
+            return NotFound();
+        }
+
+        return NoContent();
     }
 
     [HttpGet("{gameId:int}/platforms")]
