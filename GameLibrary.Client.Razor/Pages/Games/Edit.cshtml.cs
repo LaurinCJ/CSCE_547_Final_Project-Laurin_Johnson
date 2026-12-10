@@ -16,7 +16,7 @@ public class EditModel : ServicePageModel
         bool missing = false;
         await TryServiceAsync(async () =>
         {
-            var existing = await api.GetGameAsync(id);
+            var existing = await api.GetGameByIdAsync(id);
             if (existing is null) { missing = true; return; }
             Item = existing;
             await LoadStatusesAsync();
@@ -42,7 +42,7 @@ public class EditModel : ServicePageModel
     }
     private async Task LoadStatusesAsync()
     {
-        Statuses = (await api.GetPlayStatusesAsync()).Select(item => new Microsoft.AspNetCore.Mvc.Rendering.SelectListItem
+        Statuses = (await api.GetAllPlayStatusesAsync()).Select(item => new Microsoft.AspNetCore.Mvc.Rendering.SelectListItem
         {
             Value = item.Id.ToString(), Text = item.Name
         }).ToList();

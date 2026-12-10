@@ -20,7 +20,7 @@ public class IndexModel : ServicePageModel
                 if (item is null) ModelState.AddModelError(string.Empty, "Record not found.");
                 else Items.Add(item);
             }
-            else Items = await api.GetConfigurationAsync();
+            else Items = await api.GetAllConfigurationAsync();
         });
     }
 }

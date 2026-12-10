@@ -5,9 +5,7 @@ using GameLibrary.Client.Wpf.Models;
 
 namespace GameLibrary.Client.Wpf.Services;
 
-//All required HTTP methods are already declared. Fill in one body at a time.
-//Use http for every operation; never reference a repository or database from a client.
-//Dispose response messages after reading them. Unexpected HTTP failures must not be treated as success.
+//All client data access goes through HTTP. Each response is disposed after its body is read.
 public sealed class LibraryApiClient
 {
     private readonly HttpClient http;
@@ -17,183 +15,157 @@ public sealed class LibraryApiClient
         this.http = http;
     }
 
-    //GET api/games?search=...
-    public async Task<List<GameDto>> GetGamesAsync(string? search = null)
+    public async Task<List<GameDto>> GetAllGamesAsync(string? search = null)
     {
-        //STUDENT: Send GET to api/games; append the search query when search is provided.
-        //URL-encode the search text. Require a successful response and deserialize the JSON list.
-        //Replace both placeholder statements below with your implementation.
-        await Task.CompletedTask;
-        throw new NotImplementedException("HTTP client: GetGamesAsync remains to be written.");
+        string path = "api/games";
+        if (!string.IsNullOrWhiteSpace(search))
+            path += "?search=" + Uri.EscapeDataString(search);
+        using var response = await http.GetAsync(path);
+        response.EnsureSuccessStatusCode();
+        return await response.Content.ReadFromJsonAsync<List<GameDto>>()
+            ?? throw new InvalidOperationException("The service did not return a game list.");
     }
 
-    //GET api/games/{id}
-    public async Task<GameDto?> GetGameAsync(int id)
+    public async Task<GameDto?> GetGameByIdAsync(int id)
     {
-        //STUDENT: Send GET to api/games/{id}.
-        //Return null for HTTP 404. For other responses require success, then deserialize the DTO.
-        //Replace both placeholder statements below with your implementation.
-        await Task.CompletedTask;
-        throw new NotImplementedException("HTTP client: GetGameAsync remains to be written.");
+        using var response = await http.GetAsync($"api/games/{id}");
+        if (response.StatusCode == HttpStatusCode.NotFound) return null;
+        response.EnsureSuccessStatusCode();
+        return await response.Content.ReadFromJsonAsync<GameDto>()
+            ?? throw new InvalidOperationException("The service did not return a game record.");
     }
 
-    //POST api/games
     public async Task<int> AddGameAsync(GameDto game)
     {
-        //STUDENT: Send POST to api/games, serializing game as JSON.
-        //Require success and deserialize the integer ID from the HTTP 201 response body.
-        //Replace both placeholder statements below with your implementation.
-        await Task.CompletedTask;
-        throw new NotImplementedException("HTTP client: AddGameAsync remains to be written.");
+        using var response = await http.PostAsJsonAsync("api/games", game);
+        response.EnsureSuccessStatusCode();
+        return await response.Content.ReadFromJsonAsync<int>();
     }
 
-    //PUT api/games/{id}
     public async Task<bool> UpdateGameAsync(GameDto game)
     {
-        //STUDENT: Send PUT to api/games/{game.Id}, serializing game as JSON.
-        //Return false for HTTP 404. Otherwise require success and return true; HTTP 204 has no JSON body.
-        //Replace both placeholder statements below with your implementation.
-        await Task.CompletedTask;
-        throw new NotImplementedException("HTTP client: UpdateGameAsync remains to be written.");
+        using var response = await http.PutAsJsonAsync($"api/games/{game.Id}", game);
+        if (response.StatusCode == HttpStatusCode.NotFound) return false;
+        response.EnsureSuccessStatusCode();
+        //HTTP 204 has no JSON body to deserialize.
+        return true;
     }
 
-    //DELETE api/games/{id}
     public async Task<bool> DeleteGameAsync(int id)
     {
-        //STUDENT: Send DELETE to api/games/{id}.
-        //Return false for HTTP 404. Otherwise require success and return true; HTTP 204 has no JSON body.
-        //Replace both placeholder statements below with your implementation.
-        await Task.CompletedTask;
-        throw new NotImplementedException("HTTP client: DeleteGameAsync remains to be written.");
+        using var response = await http.DeleteAsync($"api/games/{id}");
+        if (response.StatusCode == HttpStatusCode.NotFound) return false;
+        response.EnsureSuccessStatusCode();
+        return true;
     }
 
-    //GET api/platforms?search=...
-    public async Task<List<PlatformDto>> GetPlatformsAsync(string? search = null)
+    public async Task<List<PlatformDto>> GetAllPlatformsAsync(string? search = null)
     {
-        //STUDENT: Send GET to api/platforms; append the search query when search is provided.
-        //URL-encode the search text. Require a successful response and deserialize the JSON list.
-        //Replace both placeholder statements below with your implementation.
-        await Task.CompletedTask;
-        throw new NotImplementedException("HTTP client: GetPlatformsAsync remains to be written.");
+        string path = "api/platforms";
+        if (!string.IsNullOrWhiteSpace(search))
+            path += "?search=" + Uri.EscapeDataString(search);
+        using var response = await http.GetAsync(path);
+        response.EnsureSuccessStatusCode();
+        return await response.Content.ReadFromJsonAsync<List<PlatformDto>>()
+            ?? throw new InvalidOperationException("The service did not return a platform list.");
     }
 
-    //GET api/platforms/{id}
-    public async Task<PlatformDto?> GetPlatformAsync(int id)
+    public async Task<PlatformDto?> GetPlatformByIdAsync(int id)
     {
-        //STUDENT: Send GET to api/platforms/{id}.
-        //Return null for HTTP 404. For other responses require success, then deserialize the DTO.
-        //Replace both placeholder statements below with your implementation.
-        await Task.CompletedTask;
-        throw new NotImplementedException("HTTP client: GetPlatformAsync remains to be written.");
+        using var response = await http.GetAsync($"api/platforms/{id}");
+        if (response.StatusCode == HttpStatusCode.NotFound) return null;
+        response.EnsureSuccessStatusCode();
+        return await response.Content.ReadFromJsonAsync<PlatformDto>()
+            ?? throw new InvalidOperationException("The service did not return a platform record.");
     }
 
-    //POST api/platforms
     public async Task<int> AddPlatformAsync(PlatformDto platform)
     {
-        //STUDENT: Send POST to api/platforms, serializing platform as JSON.
-        //Require success and deserialize the integer ID from the HTTP 201 response body.
-        //Replace both placeholder statements below with your implementation.
-        await Task.CompletedTask;
-        throw new NotImplementedException("HTTP client: AddPlatformAsync remains to be written.");
+        using var response = await http.PostAsJsonAsync("api/platforms", platform);
+        response.EnsureSuccessStatusCode();
+        return await response.Content.ReadFromJsonAsync<int>();
     }
 
-    //PUT api/platforms/{id}
     public async Task<bool> UpdatePlatformAsync(PlatformDto platform)
     {
-        //STUDENT: Send PUT to api/platforms/{platform.Id}, serializing platform as JSON.
-        //Return false for HTTP 404. Otherwise require success and return true; HTTP 204 has no JSON body.
-        //Replace both placeholder statements below with your implementation.
-        await Task.CompletedTask;
-        throw new NotImplementedException("HTTP client: UpdatePlatformAsync remains to be written.");
+        using var response = await http.PutAsJsonAsync($"api/platforms/{platform.Id}", platform);
+        if (response.StatusCode == HttpStatusCode.NotFound) return false;
+        response.EnsureSuccessStatusCode();
+        //HTTP 204 has no JSON body to deserialize.
+        return true;
     }
 
-    //DELETE api/platforms/{id}
     public async Task<bool> DeletePlatformAsync(int id)
     {
-        //STUDENT: Send DELETE to api/platforms/{id}.
-        //Return false for HTTP 404. Otherwise require success and return true; HTTP 204 has no JSON body.
-        //Replace both placeholder statements below with your implementation.
-        await Task.CompletedTask;
-        throw new NotImplementedException("HTTP client: DeletePlatformAsync remains to be written.");
+        using var response = await http.DeleteAsync($"api/platforms/{id}");
+        if (response.StatusCode == HttpStatusCode.NotFound) return false;
+        response.EnsureSuccessStatusCode();
+        return true;
     }
 
-    //GET api/playstatuses
-    public async Task<List<PlayStatusDto>> GetPlayStatusesAsync()
+    public async Task<List<PlayStatusDto>> GetAllPlayStatusesAsync()
     {
-        //STUDENT: Send GET to api/playstatuses, require success, and deserialize the JSON list.
-        //Replace both placeholder statements below with your implementation.
-        await Task.CompletedTask;
-        throw new NotImplementedException("HTTP client: GetPlayStatusesAsync remains to be written.");
+        using var response = await http.GetAsync("api/playstatuses");
+        response.EnsureSuccessStatusCode();
+        return await response.Content.ReadFromJsonAsync<List<PlayStatusDto>>()
+            ?? throw new InvalidOperationException("The service did not return the requested list.");
     }
 
-    //GET api/playstatuses/{id}
-    public async Task<PlayStatusDto?> GetPlayStatusAsync(int id)
+    public async Task<PlayStatusDto?> GetPlayStatusByIdAsync(int id)
     {
-        //STUDENT: Send GET to api/playstatuses/{id}.
-        //Return null for HTTP 404. Otherwise require success, then deserialize the DTO.
-        //Replace both placeholder statements below with your implementation.
-        await Task.CompletedTask;
-        throw new NotImplementedException("HTTP client: GetPlayStatusAsync remains to be written.");
+        using var response = await http.GetAsync($"api/playstatuses/{id}");
+        if (response.StatusCode == HttpStatusCode.NotFound) return null;
+        response.EnsureSuccessStatusCode();
+        return await response.Content.ReadFromJsonAsync<PlayStatusDto>()
+            ?? throw new InvalidOperationException("The service did not return the requested record.");
     }
 
-    //GET api/configuration
-    public async Task<List<ApplicationConfigurationDto>> GetConfigurationAsync()
+    public async Task<List<ApplicationConfigurationDto>> GetAllConfigurationAsync()
     {
-        //STUDENT: Send GET to api/configuration, require success, and deserialize the JSON list.
-        //Replace both placeholder statements below with your implementation.
-        await Task.CompletedTask;
-        throw new NotImplementedException("HTTP client: GetConfigurationAsync remains to be written.");
+        using var response = await http.GetAsync("api/configuration");
+        response.EnsureSuccessStatusCode();
+        return await response.Content.ReadFromJsonAsync<List<ApplicationConfigurationDto>>()
+            ?? throw new InvalidOperationException("The service did not return the requested list.");
     }
 
-    //GET api/configuration/{id}
     public async Task<ApplicationConfigurationDto?> GetConfigurationByIdAsync(int id)
     {
-        //STUDENT: Send GET to api/configuration/{id}.
-        //Return null for HTTP 404. Otherwise require success, then deserialize the DTO.
-        //Replace both placeholder statements below with your implementation.
-        await Task.CompletedTask;
-        throw new NotImplementedException("HTTP client: GetConfigurationByIdAsync remains to be written.");
+        using var response = await http.GetAsync($"api/configuration/{id}");
+        if (response.StatusCode == HttpStatusCode.NotFound) return null;
+        response.EnsureSuccessStatusCode();
+        return await response.Content.ReadFromJsonAsync<ApplicationConfigurationDto>()
+            ?? throw new InvalidOperationException("The service did not return the requested record.");
     }
 
-    //GET api/games/{gameId}/platforms
     public async Task<List<PlatformDto>> GetPlatformsForGameAsync(int gameId)
     {
-        //STUDENT: Send GET to api/games/{gameId}/platforms, require success, and deserialize the JSON list.
-        //An empty list means the existing game has no associated platforms.
-        //Replace both placeholder statements below with your implementation.
-        await Task.CompletedTask;
-        throw new NotImplementedException("HTTP client: GetPlatformsForGameAsync remains to be written.");
+        using var response = await http.GetAsync($"api/games/{gameId}/platforms");
+        response.EnsureSuccessStatusCode();
+        return await response.Content.ReadFromJsonAsync<List<PlatformDto>>()
+            ?? throw new InvalidOperationException("The service did not return the associated platforms.");
     }
 
-    //GET api/platforms/{platformId}/games
     public async Task<List<GameDto>> GetGamesForPlatformAsync(int platformId)
     {
-        //STUDENT: Send GET to api/platforms/{platformId}/games, require success, and deserialize the JSON list.
-        //An empty list means the existing platform has no associated games.
-        //Replace both placeholder statements below with your implementation.
-        await Task.CompletedTask;
-        throw new NotImplementedException("HTTP client: GetGamesForPlatformAsync remains to be written.");
+        using var response = await http.GetAsync($"api/platforms/{platformId}/games");
+        response.EnsureSuccessStatusCode();
+        return await response.Content.ReadFromJsonAsync<List<GameDto>>()
+            ?? throw new InvalidOperationException("The service did not return the associated games.");
     }
 
-    //POST api/games/{gameId}/platforms/{platformId}
     public async Task<bool> AddGamePlatformAsync(int gameId, int platformId)
     {
-        //STUDENT: Send POST to api/games/{gameId}/platforms/{platformId}; both IDs are in the URL.
-        //Require success and deserialize the Boolean response. False means the association already exists.
-        //A missing parent record is an HTTP error, not a duplicate association.
-        //Replace both placeholder statements below with your implementation.
-        await Task.CompletedTask;
-        throw new NotImplementedException("HTTP client: AddGamePlatformAsync remains to be written.");
+        using var response = await http.PostAsync($"api/games/{gameId}/platforms/{platformId}", null);
+        response.EnsureSuccessStatusCode();
+        //The Boolean body distinguishes a new pair from one that already exists.
+        return await response.Content.ReadFromJsonAsync<bool>();
     }
 
-    //DELETE api/games/{gameId}/platforms/{platformId}
     public async Task<bool> RemoveGamePlatformAsync(int gameId, int platformId)
     {
-        //STUDENT: Send DELETE to api/games/{gameId}/platforms/{platformId}.
-        //Require success and deserialize the Boolean response. False means the association did not exist.
-        //Unlike main-record deletion, this endpoint returns JSON with HTTP 200.
-        //Replace both placeholder statements below with your implementation.
-        await Task.CompletedTask;
-        throw new NotImplementedException("HTTP client: RemoveGamePlatformAsync remains to be written.");
+        using var response = await http.DeleteAsync($"api/games/{gameId}/platforms/{platformId}");
+        response.EnsureSuccessStatusCode();
+        //Association deletion returns HTTP 200 with JSON, unlike main-record deletion.
+        return await response.Content.ReadFromJsonAsync<bool>();
     }
 }

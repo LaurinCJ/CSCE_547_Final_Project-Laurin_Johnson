@@ -12,6 +12,6 @@ public class IndexModel : ServicePageModel
     public List<GameDto> Items { get; private set; } = [];
     public async Task OnGetAsync()
     {
-        await TryServiceAsync(async () => Items = await api.GetGamesAsync(Search));
+        await TryServiceAsync(async () => Items = await api.GetAllGamesAsync(Search));
     }
 }

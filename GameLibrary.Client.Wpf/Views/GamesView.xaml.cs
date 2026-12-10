@@ -31,7 +31,7 @@ public partial class GamesView : UserControl
     private async Task RefreshAsync()
     {
         await LoadStatusesAsync();
-        var records = await api.GetGamesAsync(SearchInput.Text.Trim());
+        var records = await api.GetAllGamesAsync(SearchInput.Text.Trim());
         ClearEditor();
         RecordsGrid.ItemsSource = records;
         StatusText.Text = $"Records shown: {records.Count}";
@@ -47,7 +47,7 @@ public partial class GamesView : UserControl
         await ServiceCallRunner.RunAsync(this, async () =>
         {
             await LoadStatusesAsync();
-            var record = await api.GetGameAsync(id);
+            var record = await api.GetGameByIdAsync(id);
             ClearEditor();
             RecordsGrid.ItemsSource = record is null ? new List<GameDto>() : new List<GameDto> { record };
             RecordsGrid.SelectedItem = record;
@@ -153,7 +153,7 @@ public partial class GamesView : UserControl
     {
         //Keep the current selection when refreshing the lookup list.
         object? statusId = StatusInput.SelectedValue;
-        StatusInput.ItemsSource = await api.GetPlayStatusesAsync();
+        StatusInput.ItemsSource = await api.GetAllPlayStatusesAsync();
         StatusInput.SelectedValue = statusId;
     }
 

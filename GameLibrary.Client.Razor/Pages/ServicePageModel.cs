@@ -9,7 +9,7 @@ public abstract class ServicePageModel : PageModel
     protected async Task<bool> TryServiceAsync(Func<Task> action)
     {
         try { await action(); return true; }
-        catch (Exception ex) when (ex is NotImplementedException or HttpRequestException
+        catch (Exception ex) when (ex is HttpRequestException
             or TaskCanceledException or JsonException or InvalidOperationException)
         {
             ModelState.AddModelError(string.Empty, ex.Message);

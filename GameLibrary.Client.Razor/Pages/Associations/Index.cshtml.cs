@@ -68,8 +68,8 @@ public class IndexModel : ServicePageModel
 
     private async Task LoadPageAsync()
     {
-        AllGames = await api.GetGamesAsync();
-        AllPlatforms = await api.GetPlatformsAsync();
+        AllGames = await api.GetAllGamesAsync();
+        AllPlatforms = await api.GetAllPlatformsAsync();
         if (GameId.HasValue)
             PlatformsForGame = await api.GetPlatformsForGameAsync(GameId.Value);
         if (PlatformId.HasValue)

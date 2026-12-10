@@ -25,13 +25,13 @@ public sealed class LibraryManager
         this.associations = associations;
     }
 
-    public async Task<List<GameDto>> GetGamesAsync(string? search = null)
+    public async Task<List<GameDto>> GetAllGamesAsync(string? search = null)
     {
         var records = await games.GetAllAsync(search);
         return records.Select(ToDto).ToList();
     }
 
-    public async Task<GameDto?> GetGameAsync(int id)
+    public async Task<GameDto?> GetGameByIdAsync(int id)
     {
         var record = await games.GetByIdAsync(id);
         return record is null ? null : ToDto(record);
@@ -52,13 +52,13 @@ public sealed class LibraryManager
         return games.DeleteAsync(id);
     }
 
-    public async Task<List<PlatformDto>> GetPlatformsAsync(string? search = null)
+    public async Task<List<PlatformDto>> GetAllPlatformsAsync(string? search = null)
     {
         var records = await platforms.GetAllAsync(search);
         return records.Select(ToDto).ToList();
     }
 
-    public async Task<PlatformDto?> GetPlatformAsync(int id)
+    public async Task<PlatformDto?> GetPlatformByIdAsync(int id)
     {
         var record = await platforms.GetByIdAsync(id);
         return record is null ? null : ToDto(record);
@@ -79,19 +79,19 @@ public sealed class LibraryManager
         return platforms.DeleteAsync(id);
     }
 
-    public async Task<List<PlayStatusDto>> GetPlayStatusesAsync()
+    public async Task<List<PlayStatusDto>> GetAllPlayStatusesAsync()
     {
         var records = await statuses.GetAllAsync();
         return records.Select(ToDto).ToList();
     }
 
-    public async Task<PlayStatusDto?> GetPlayStatusAsync(int id)
+    public async Task<PlayStatusDto?> GetPlayStatusByIdAsync(int id)
     {
         var record = await statuses.GetByIdAsync(id);
         return record is null ? null : ToDto(record);
     }
 
-    public async Task<List<ApplicationConfigurationDto>> GetConfigurationAsync()
+    public async Task<List<ApplicationConfigurationDto>> GetAllConfigurationAsync()
     {
         var records = await configuration.GetAllAsync();
         return records.Select(ToDto).ToList();

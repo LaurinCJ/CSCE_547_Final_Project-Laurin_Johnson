@@ -22,8 +22,8 @@ public partial class AssociationsView : UserControl
         {
             int? gameId = GameChoice.SelectedValue as int?;
             int? platformId = PlatformChoice.SelectedValue as int?;
-            var games = await api.GetGamesAsync();
-            var platforms = await api.GetPlatformsAsync();
+            var games = await api.GetAllGamesAsync();
+            var platforms = await api.GetAllPlatformsAsync();
             GameChoice.ItemsSource = games;
             PlatformChoice.ItemsSource = platforms;
             //Match by ID because a refresh returns new DTO instances.

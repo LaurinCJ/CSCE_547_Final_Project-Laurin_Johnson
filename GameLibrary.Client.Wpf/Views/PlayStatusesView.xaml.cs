@@ -22,7 +22,7 @@ public partial class PlayStatusesView : UserControl
     {
         await ServiceCallRunner.RunAsync(this, async () =>
         {
-            var records = await api.GetPlayStatusesAsync();
+            var records = await api.GetAllPlayStatusesAsync();
             RecordsGrid.ItemsSource = records;
 
             StatusText.Text = $"Records shown: {records.Count}";
@@ -38,7 +38,7 @@ public partial class PlayStatusesView : UserControl
         }
         await ServiceCallRunner.RunAsync(this, async () =>
         {
-            var record = await api.GetPlayStatusAsync(id);
+            var record = await api.GetPlayStatusByIdAsync(id);
             RecordsGrid.ItemsSource = record is null ? new List<PlayStatusDto>() : new List<PlayStatusDto> { record };
 
             StatusText.Text = record is null ? "Record not found." : "Record loaded.";

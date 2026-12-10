@@ -15,25 +15,19 @@ public sealed class ConfigurationController : ControllerBase
         this.manager = manager;
     }
 
-    //Every required action is placed below. Fill in one body at a time.
-    //Call manager only; repositories and SQL do not belong in controllers.
 
     [HttpGet]
     public async Task<ActionResult<List<ApplicationConfigurationDto>>> GetAll()
     {
-        //STUDENT: Await manager.GetConfigurationAsync() and return the list with Ok.
-        //Replace both placeholder statements below with your implementation.
-        await Task.CompletedTask;
-        throw new NotImplementedException("ConfigurationController.GetAll remains to be written.");
+        var records = await manager.GetAllConfigurationAsync();
+        return Ok(records);
     }
 
     [HttpGet("{id:int}")]
     public async Task<ActionResult<ApplicationConfigurationDto>> GetById(int id)
     {
-        //STUDENT: Await manager.GetConfigurationByIdAsync(id).
-        //Return NotFound when the result is null; otherwise return the record with Ok.
-        //Replace both placeholder statements below with your implementation.
-        await Task.CompletedTask;
-        throw new NotImplementedException("ConfigurationController.GetById remains to be written.");
+        var record = await manager.GetConfigurationByIdAsync(id);
+        if (record is null) return NotFound();
+        return Ok(record);
     }
 }

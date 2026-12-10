@@ -11,7 +11,7 @@ public class DetailsModel : ServicePageModel
     public GameDto? Item { get; private set; }
     public async Task<IActionResult> OnGetAsync(int id)
     {
-        bool loaded = await TryServiceAsync(async () => Item = await api.GetGameAsync(id));
+        bool loaded = await TryServiceAsync(async () => Item = await api.GetGameByIdAsync(id));
         if (loaded && Item is null) return NotFound();
         return Page();
     }

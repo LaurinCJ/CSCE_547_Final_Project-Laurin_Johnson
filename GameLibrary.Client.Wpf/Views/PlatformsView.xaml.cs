@@ -31,7 +31,7 @@ public partial class PlatformsView : UserControl
     private async Task RefreshAsync()
     {
 
-        var records = await api.GetPlatformsAsync(SearchInput.Text.Trim());
+        var records = await api.GetAllPlatformsAsync(SearchInput.Text.Trim());
         ClearEditor();
         RecordsGrid.ItemsSource = records;
         StatusText.Text = $"Records shown: {records.Count}";
@@ -47,7 +47,7 @@ public partial class PlatformsView : UserControl
         await ServiceCallRunner.RunAsync(this, async () =>
         {
 
-            var record = await api.GetPlatformAsync(id);
+            var record = await api.GetPlatformByIdAsync(id);
             ClearEditor();
             RecordsGrid.ItemsSource = record is null ? new List<PlatformDto>() : new List<PlatformDto> { record };
             RecordsGrid.SelectedItem = record;

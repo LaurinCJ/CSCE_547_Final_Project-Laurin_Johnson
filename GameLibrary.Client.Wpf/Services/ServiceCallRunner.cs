@@ -14,7 +14,7 @@ internal static class ServiceCallRunner
         {
             await action();
         }
-        catch (Exception ex) when (ex is NotImplementedException or HttpRequestException
+        catch (Exception ex) when (ex is HttpRequestException
             or TaskCanceledException or JsonException or InvalidOperationException)
         {
             MessageBox.Show(ex.Message, "Service operation could not be completed",

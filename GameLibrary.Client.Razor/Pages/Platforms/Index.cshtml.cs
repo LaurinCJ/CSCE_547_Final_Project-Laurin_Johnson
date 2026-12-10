@@ -12,6 +12,6 @@ public class IndexModel : ServicePageModel
     public List<PlatformDto> Items { get; private set; } = [];
     public async Task OnGetAsync()
     {
-        await TryServiceAsync(async () => Items = await api.GetPlatformsAsync(Search));
+        await TryServiceAsync(async () => Items = await api.GetAllPlatformsAsync(Search));
     }
 }

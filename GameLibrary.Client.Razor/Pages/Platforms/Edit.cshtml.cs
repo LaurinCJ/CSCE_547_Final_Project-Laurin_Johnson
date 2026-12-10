@@ -15,7 +15,7 @@ public class EditModel : ServicePageModel
         bool missing = false;
         await TryServiceAsync(async () =>
         {
-            var existing = await api.GetPlatformAsync(id);
+            var existing = await api.GetPlatformByIdAsync(id);
             if (existing is null) { missing = true; return; }
             Item = existing;
         });

@@ -40,7 +40,7 @@ public class CreateModel : ServicePageModel
     }
     private async Task LoadStatusesAsync()
     {
-        Statuses = (await api.GetPlayStatusesAsync()).Select(item => new Microsoft.AspNetCore.Mvc.Rendering.SelectListItem
+        Statuses = (await api.GetAllPlayStatusesAsync()).Select(item => new Microsoft.AspNetCore.Mvc.Rendering.SelectListItem
         {
             Value = item.Id.ToString(), Text = item.Name
         }).ToList();

@@ -16,11 +16,11 @@ public class IndexModel : ServicePageModel
         {
             if (Id.HasValue)
             {
-                var item = await api.GetPlayStatusAsync(Id.Value);
+                var item = await api.GetPlayStatusByIdAsync(Id.Value);
                 if (item is null) ModelState.AddModelError(string.Empty, "Record not found.");
                 else Items.Add(item);
             }
-            else Items = await api.GetPlayStatusesAsync();
+            else Items = await api.GetAllPlayStatusesAsync();
         });
     }
 }

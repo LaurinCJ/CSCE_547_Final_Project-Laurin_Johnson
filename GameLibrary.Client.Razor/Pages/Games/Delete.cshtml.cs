@@ -11,7 +11,7 @@ public class DeleteModel : ServicePageModel
     public GameDto? Item { get; private set; }
     public async Task<IActionResult> OnGetAsync(int id)
     {
-        bool loaded = await TryServiceAsync(async () => Item = await api.GetGameAsync(id));
+        bool loaded = await TryServiceAsync(async () => Item = await api.GetGameByIdAsync(id));
         if (loaded && Item is null) return NotFound();
         return Page();
     }
@@ -21,7 +21,7 @@ public class DeleteModel : ServicePageModel
         bool deleted = false;
         if (await TryServiceAsync(async () => deleted = await api.DeleteGameAsync(id)))
             return deleted ? RedirectToPage("./Index") : NotFound();
-        await TryServiceAsync(async () => Item = await api.GetGameAsync(id));
+        await TryServiceAsync(async () => Item = await api.GetGameByIdAsync(id));
         return Page();
     }
 

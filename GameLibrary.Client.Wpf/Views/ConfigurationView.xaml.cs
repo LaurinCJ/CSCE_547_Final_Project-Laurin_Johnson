@@ -22,7 +22,7 @@ public partial class ConfigurationView : UserControl
     {
         await ServiceCallRunner.RunAsync(this, async () =>
         {
-            var records = await api.GetConfigurationAsync();
+            var records = await api.GetAllConfigurationAsync();
             RecordsGrid.ItemsSource = records;
             foreach (var record in records) ApplyConfiguration(record);
             StatusText.Text = $"Records shown: {records.Count}";
