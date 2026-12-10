@@ -1,0 +1,21 @@
+@page
+@model GameLibrary.Client.Razor.Pages.Platforms.IndexModel
+@{ ViewData["Title"] = "Platforms"; }
+<h1>Platforms</h1>
+<div asp-validation-summary="All"></div>
+<form method="get">
+    <label asp-for="Search">Search</label><input asp-for="Search" />
+    <button type="submit">Search</button><a asp-page="./Index">Show all</a>
+</form>
+<p><a asp-page="./Create">Add platform</a></p>
+<table><thead><tr><th>Id</th><th>Name</th><th>Manufacturer</th><th>Actions</th></tr></thead><tbody>
+@foreach (var item in Model.Items)
+{
+    <tr><td>@item.Id</td><td>@item.Name</td><td>@item.Manufacturer</td><td>
+        <a asp-page="./Details" asp-route-id="@item.Id">Details</a>
+        <a asp-page="./Edit" asp-route-id="@item.Id">Edit</a>
+        <a asp-page="./Delete" asp-route-id="@item.Id">Delete</a>
+    </td></tr>
+}
+</tbody></table>
+<p>Records shown: @Model.Items.Count</p>

@@ -1,0 +1,13 @@
+@page
+@model GameLibrary.Client.Razor.Pages.Games.CreateModel
+@{ ViewData["Title"] = "Create game"; }
+<h1>Create game</h1>
+<div asp-validation-summary="All"></div>
+<form method="post">
+    <p><label asp-for="Item.Title">Title</label><input asp-for="Item.Title" type="text" maxlength="120" required /></p>
+    <p><label asp-for="Item.ReleaseYear">ReleaseYear</label><input asp-for="Item.ReleaseYear" type="number" required /></p>
+    <p><label asp-for="Item.PlayStatusId">PlayStatusId</label><select asp-for="Item.PlayStatusId" asp-items="Model.Statuses"><option value="">Choose a status</option></select></p>
+    <p><label asp-for="Item.Notes">Notes</label><textarea asp-for="Item.Notes" maxlength="1000"></textarea></p>
+
+    <button type="submit">Save</button> <a asp-page="./Index">Cancel</a>
+</form>

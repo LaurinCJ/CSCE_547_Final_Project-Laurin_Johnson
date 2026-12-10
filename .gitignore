@@ -1,0 +1,16 @@
+.vs/
+**/bin/
+**/obj/
+**/node_modules/
+**/publish/
+TestResults/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+*.mdf
+*.ldf
+*.bak
+*.log
+.DS_Store
+Thumbs.db

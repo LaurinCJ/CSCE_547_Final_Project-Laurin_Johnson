@@ -1,0 +1,10 @@
+* text=auto
+*.cs text
+*.cshtml text
+*.csproj text
+*.json text
+*.sql text
+*.sln text eol=crlf
+*.png binary
+*.jpg binary
+*.zip binary
